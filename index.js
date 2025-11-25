@@ -9,13 +9,41 @@ const resultConsole = document.querySelector(".main__right-box"); // <= there we
 // ##########
 const title = document.querySelector(".head__title");
 // ##########
+const button1 = document.querySelector(".main__right-button1");
+const button2 = document.querySelector(".main__right-button2");
+const button3 = document.querySelector(".main__right-button3");
+let taskLevel = null;
+// ##########
+const button1Array = [];
+const button2Array = [];
+const button3Array = [];
+const buttonEasy = document.querySelector(".main__right-buttonEasy");
+const buttonMedium = document.querySelector(".main__right-buttonMedium");
+const buttonHard = document.querySelector(".main__right-buttonHard");
 // Events
+
 add.addEventListener("click", (addEvent) => {
+  addEvent.preventDefault();
   // Getting values of variables =>
   titleGetValue = titleGet.value.trim();
   taskGetValue = taskGet.value.trim();
 
-  if (titleGetValue && taskGetValue) {
+  const level = document.createElement("div");
+  level.setAttribute("class", "main__level-result");
+
+  button1.addEventListener("click", () => {
+    taskLevel = "Easy";
+  });
+
+  button2.addEventListener("click", () => {
+    taskLevel = "Medium";
+  });
+
+  button3.addEventListener("click", () => {
+    taskLevel = "Hard";
+  });
+
+  if (titleGetValue && taskGetValue && taskLevel) {
     // Prepaired values =>
     const date = document.createElement("div");
     date.setAttribute("class", "main__date-result");
@@ -41,12 +69,18 @@ add.addEventListener("click", (addEvent) => {
     const resultContainer = document.createElement("div");
     resultContainer.setAttribute("class", "main__result");
 
+    // Creating value level div =>
+    level.textContent = `${taskLevel}`;
+
     // Adding all creatings to the container =>
-    resultContainer.append(resultTitle, resultText, date, edit, remove); // <= Adding results to the container.
+    resultContainer.append(resultTitle, resultText, date, edit, remove, level); // <= Adding results to the container.
     resultConsole.append(resultContainer); // <= Adding container to the console.
 
     titleGet.value = "";
     taskGet.value = "";
+    taskLevel = null;
+
+    buttonFunction();
 
     remove.addEventListener("click", (removeEvent) => {
       resultContainer.remove();
@@ -59,3 +93,30 @@ add.addEventListener("click", (addEvent) => {
 clear.addEventListener("click", (clearEvent) => {
   resultConsole.innerHTML = "";
 });
+
+// Functions
+function buttonFunction() {
+  buttonEasy.addEventListener("click", (button1Event) => {
+    if (taskLevel == "Easy") {
+      button1Array.unshift(resultContainer);
+    }
+    resultConsole.innerHTML = "";
+    resultConsole.append(button1Array);
+  });
+
+  buttonMedium.addEventListener("click", (button2Event) => {
+    if (taskLevel == "Medium") {
+      button2Array.unshift(resultContainer);
+    }
+    resultConsole.innerHTML = "";
+    resultConsole.append(button2Array);
+  });
+
+  buttonHard.addEventListener("click", (button3Event) => {
+    if (taskLevel == "Hard") {
+      button3Array.unshift(resultContainer);
+    }
+    resultConsole.innerHTML = "";
+    resultConsole.append(button3Array);
+  });
+}
