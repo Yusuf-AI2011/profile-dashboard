@@ -13,6 +13,19 @@
     />
   </head>
   <body>
+    <div class="first">
+      <div class="first-up">
+        <h1 class="first-title">Name</h1>
+        <input type="text" placeholder="Name" class="first-input first-input1" />
+      </div>
+      <div class="first-down">
+        <h1 class="first-title">Logo (url)</h1>
+        <div class="first-container">
+          <input type="url" placeholder="url" class="first-input first-input2" />
+          <button class="first-button">Save</button>
+        </div>
+      </div>
+    </div>
     <div class="wrapper">
       <div class="wrapper__left">
         <header class="head">
@@ -74,17 +87,6 @@
                     class="main__down-input"
                   />
                 </div>
-                <div class="main__down-buttons">
-                  <button class="main__down-button">
-                    Add Task <span class="main__down-span">+</span>
-                  </button>
-                  <button class="main__down-button main__down-clear">
-                    Clear All
-                    <span class="main__down-span">
-                      <i class="ri-delete-bin-2-fill"></i>
-                    </span>
-                  </button>
-                </div>
                 <div class="main__line"></div>
               </div>
 
@@ -109,6 +111,21 @@
                 </div>
                 <div class="main__line"></div>
               </div>
+              <div class="main__down-buttons-wrapper">
+                <h1 class="main__center-title">Buttons ...</h1>
+                <div class="main__down-buttons">
+                  <button class="main__down-button">
+                    Add Task <span class="main__down-span">+</span>
+                  </button>
+                  <button class="main__down-button main__down-clear">
+                    Clear All
+                    <span class="main__down-span">
+                      <i class="ri-delete-bin-2-fill"></i>
+                    </span>
+                  </button>
+                </div>
+                <div class="main__line"></div>
+              </div>
             </section>
             <section class="main__right">
               <div class="main__right-headerContainer">
@@ -120,9 +137,15 @@
                 </h1>
                 <div class="main__right-buttons">
                   <button class="main__right-button">All</button>
-                  <button class="main__right-button main__right-buttonEasy">Easy</button>
-                  <button class="main__right-button main__right-buttonMedium">Medium</button>
-                  <button class="main__right-button main__right-buttonHard">High</button>
+                  <button class="main__right-button main__right-buttonEasy">
+                    Easy
+                  </button>
+                  <button class="main__right-button main__right-buttonMedium">
+                    Medium
+                  </button>
+                  <button class="main__right-button main__right-buttonHard">
+                    High
+                  </button>
                 </div>
               </div>
 

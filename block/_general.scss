@@ -7,6 +7,7 @@
 body {
   font-family: "montserrat";
   font-weight: 900;
+  // background-color: #000000;
 }
 
 li {
@@ -22,14 +23,15 @@ input {
 }
 
 .wrapper {
-  width: 90%;
-  margin: 150px auto;
-  border: 1px solid;
+  width: 100%;
+  margin: auto;
+  // border: 1px solid #000000;
   padding: 10px;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 20px;
+  display: none;
 
   &__left {
     width: 20%;
@@ -41,5 +43,62 @@ input {
     justify-content: center;
     align-items: center;
     flex-direction: column;
+  }
+}
+
+.first {
+  width: 400px;
+  padding: 20px;
+  border: 3px solid blue;
+  background-color: #333333;
+  border-radius: 10px;
+  margin: 200px auto;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  flex-direction: column;
+  gap: 30px;
+
+  &-title {
+    line-height: 10px;
+    color: #ffffff;
+  }
+
+  &__up {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  &__down {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+  }
+
+  &-input {
+    width: 250px;
+    height: 30px;
+    padding: 10px;
+    border: 2px solid blue;
+    border-radius: 10px;
+    color: blue;
+  }
+
+  &-button {
+    width: 50px;
+    height: 30px;
+    background-color: green;
+    border-radius: 5px;
+    color: #ffffff;
+  }
+
+  &-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
   }
 }
